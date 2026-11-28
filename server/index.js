@@ -5,6 +5,7 @@ const { Server } = require("socket.io");
 const ACTIONS = require("./Action");
 const cors = require("cors");
 const axios = require("axios");
+const Y = require("yjs");
 const server = http.createServer(app);
 require("dotenv").config();
 
@@ -35,12 +36,14 @@ app.use(express.json());
 
 const io = new Server(server, {
   cors: {
-    origin: "http://localhost:3000",
+    origin: ["http://localhost:3000", "http://localhost:3001"],
     methods: ["GET", "POST"],
   },
 });
 
 const roomCodeMap = new Map();
+const roomDocuments = new Map();
+const collaboratorColors = ["#7913ed", "#0454f4", "#087f5b", "#c04428", "#b12686", "#8a5a00"];
 
 const roomChannel = (roomId) => `room:${roomId}`;
 const isRoomId = (roomId) => typeof roomId === "string" && roomId.trim().length > 0;
@@ -48,6 +51,7 @@ const getAllConnectedClients = (channel) =>
   Array.from(io.sockets.adapter.rooms.get(channel) || [], (socketId) => ({
     socketId,
     username: io.sockets.sockets.get(socketId)?.data.username,
+    color: io.sockets.sockets.get(socketId)?.data.color,
   }));
 
 const isCursorPosition = (position) =>
@@ -74,7 +78,14 @@ io.on("connection", (socket) => {
       return;
     }
     socket.data.username = displayName;
+    const usedColors = new Set(getAllConnectedClients(channel).map((client) => client.color));
+    socket.data.color = collaboratorColors.find((color) => !usedColors.has(color)) || collaboratorColors[getAllConnectedClients(channel).length % collaboratorColors.length];
     socket.join(channel);
+    if (!roomDocuments.has(roomId)) {
+      const doc = new Y.Doc();
+      if (typeof initialCode === "string" && initialCode) doc.getText("code").insert(0, initialCode);
+      roomDocuments.set(roomId, doc);
+    }
     if (!roomCodeMap.has(roomId) && typeof initialCode === "string") {
       roomCodeMap.set(roomId, initialCode);
     }
@@ -87,11 +98,24 @@ io.on("connection", (socket) => {
         socketId: socket.id,
       });
     });
+    socket.emit("document-sync", { update: Y.encodeStateAsUpdate(roomDocuments.get(roomId)) });
 
     const savedCode = roomCodeMap.get(roomId);
     if (savedCode !== undefined) {
       io.to(socket.id).emit(ACTIONS.CODE_CHANGE, { code: savedCode });
     }
+  });
+
+  socket.on("document-update", ({ roomId, update } = {}) => {
+    if (!isRoomId(roomId) || !socket.rooms.has(roomChannel(roomId)) || !roomDocuments.has(roomId)) return;
+    if (!(update instanceof Uint8Array) && !Buffer.isBuffer(update)) return;
+    if (update.length > 1000000) return;
+    try {
+      const doc = roomDocuments.get(roomId);
+      Y.applyUpdate(doc, new Uint8Array(update));
+      roomCodeMap.set(roomId, doc.getText("code").toString());
+      socket.to(roomChannel(roomId)).emit("document-update", { update });
+    } catch { socket.emit("document-error", "Could not synchronize the edit."); }
   });
 
   // sync the code
@@ -113,7 +137,8 @@ io.on("connection", (socket) => {
     }
     socket.to(roomChannel(roomId)).emit(ACTIONS.CURSOR_CHANGE, {
       socketId: socket.id,
-      cursor: { from: cursor.from, to: cursor.to, color: cursor.color },
+      username: socket.data.username,
+      cursor: { from: cursor.from, to: cursor.to, color: socket.data.color },
     });
   });
   socket.on(ACTIONS.SYNC_CODE, (payload) => {
