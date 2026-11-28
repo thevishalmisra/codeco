@@ -1,0 +1,174 @@
+# ============================================================
+#  .gitignore — Root-level (monorepo: client + server)
+#  Things that should NEVER be pushed to open source
+# ============================================================
+
+# ───────────────────────────────────────────
+# 🔐 SECRETS & ENVIRONMENT VARIABLES
+# ───────────────────────────────────────────
+.env
+.env.local
+.env.development
+.env.development.local
+.env.test
+.env.test.local
+.env.production
+.env.production.local
+.env.staging
+*.env
+secrets.json
+secrets.yaml
+secrets.yml
+credentials.json
+config/secrets.*
+auth.json
+
+# ───────────────────────────────────────────
+# 📦 DEPENDENCIES  (never commit these)
+# ───────────────────────────────────────────
+node_modules/
+client/node_modules/
+server/node_modules/
+jspm_packages/
+.pnp
+.pnp.js
+
+# ───────────────────────────────────────────
+# 🏗️  BUILD / PRODUCTION OUTPUT
+# ───────────────────────────────────────────
+client/build/
+client/dist/
+server/dist/
+dist/
+build/
+out/
+.next/
+.nuxt/
+.output/
+
+# ───────────────────────────────────────────
+# 🧪 TEST COVERAGE & REPORTS
+# ───────────────────────────────────────────
+coverage/
+client/coverage/
+server/coverage/
+*.lcov
+.nyc_output/
+test-results/
+junit.xml
+
+# ───────────────────────────────────────────
+# 🗂️  LOGS & RUNTIME FILES
+# ───────────────────────────────────────────
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+*.pid
+*.seed
+*.pid.lock
+
+# ───────────────────────────────────────────
+# 💻  OS-GENERATED FILES
+# ───────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# ───────────────────────────────────────────
+# 🛠️  IDE & EDITOR FILES
+# ───────────────────────────────────────────
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.swp
+*.swo
+.project
+.classpath
+.settings/
+
+# ───────────────────────────────────────────
+# 🔧  PACKAGE MANAGER LOCK FILES (optional)
+#     Uncomment the one you DON'T use
+# ───────────────────────────────────────────
+# package-lock.json   # keep if using npm
+# yarn.lock           # keep if using yarn
+# pnpm-lock.yaml      # keep if using pnpm
+
+# ───────────────────────────────────────────
+# 🚀  DEPLOYMENT / CLOUD CONFIGS
+# ───────────────────────────────────────────
+.vercel
+.netlify
+.firebase/
+firebase-debug.log
+.serverless/
+*.tfstate
+*.tfstate.backup
+.terraform/
+
+# ───────────────────────────────────────────
+# 🔑  PRIVATE KEYS & CERTIFICATES
+# ───────────────────────────────────────────
+*.pem
+*.key
+*.crt
+*.cert
+*.p12
+*.pfx
+id_rsa
+id_rsa.pub
+*.ppk
+
+# ───────────────────────────────────────────
+# 📋  PATCH / DIFF FILES
+# ───────────────────────────────────────────
+*.patch
+*.orig
+codex-review.patch
+client/codex-review.patch
+
+# ───────────────────────────────────────────
+# 💾  DATABASE & CACHE FILES
+# ───────────────────────────────────────────
+*.sqlite
+*.sqlite3
+*.db
+*.db3
+.cache/
+.parcel-cache/
+.eslintcache
+.stylelintcache
+*.tsbuildinfo
+
+# ───────────────────────────────────────────
+# 🗃️  BACKUP & TEMP DIRECTORIES
+# ───────────────────────────────────────────
+client-git-backup/
+*.bak
+*.tmp
+*.temp
+tmp/
+temp/
+
+# ───────────────────────────────────────────
+# 🤖  AI AGENT CONFIG (private/local only)
+# ───────────────────────────────────────────
+.agents/
+.aider*
+.continue/
+
