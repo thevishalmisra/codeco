@@ -158,7 +158,10 @@ function Editor({ socket, roomId, language, settings, initialCode, restoreCode, 
     socket.on(ACTIONS.CURSOR_CHANGE, handleCursorChange);
     socket.on(ACTIONS.DISCONNECTED, handleDisconnected);
     socket.connect();
-    return () => { syncedRef.current = false; editor.off("change", onEdit); shared.unobserve(onShared); doc.off("update", onUpdate); socket.off("document-sync", sync); socket.off("document-update", receive); socket.off("disconnect", disconnect); socket.off(ACTIONS.CURSOR_CHANGE, handleCursorChange); socket.off(ACTIONS.DISCONNECTED, handleDisconnected); authorMarks.forEach((mark) => mark.clear()); Object.values(cursorMarksRef.current).forEach((marks) => marks.forEach((mark) => mark.clear())); cursorMarksRef.current = {}; doc.destroy(); };
+    return () => {
+      syncedRef.current = false; editor.off("change", onEdit);
+      shared.unobserve(onShared); doc.off("update", onUpdate); socket.off("document-sync", sync); socket.off("document-update", receive); socket.off("disconnect", disconnect); socket.off(ACTIONS.CURSOR_CHANGE, handleCursorChange); socket.off(ACTIONS.DISCONNECTED, handleDisconnected); authorMarks.forEach((mark) => mark.clear()); Object.values(cursorMarksRef.current).forEach((marks) => marks.forEach((mark) => mark.clear())); cursorMarksRef.current = {}; doc.destroy();
+    };
   }, [socket, roomId]);
 
   useEffect(() => {
