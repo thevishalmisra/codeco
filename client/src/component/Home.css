@@ -1,0 +1,53 @@
+.home-page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 24px clamp(24px, 6vw, 96px);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+.home-dark {
+  color: var(--ui-text);
+  background:
+    radial-gradient(ellipse at 7% 18%, rgb(121 19 237 / 33%), transparent 52%),
+    radial-gradient(ellipse at 95% 80%, rgb(4 84 244 / 24%), transparent 58%),
+    var(--ui-background);
+}
+.home-light {
+  color: var(--ui-text);
+  background:
+    radial-gradient(ellipse at 15% 24%, var(--brand-muslin), transparent 58%),
+    radial-gradient(ellipse at 94% 72%, var(--brand-mist), transparent 60%),
+    linear-gradient(125deg, #f1e1fc, var(--ui-background));
+}
+.home-toolbar, .home-toolbar-right, .home-brand, .home-actions, .home-footer { display: flex; align-items: center; }
+.home-toolbar { justify-content: space-between; }
+.home-brand { position: relative; width: 150px; height: 48px; flex: 0 0 150px; overflow: hidden; }
+.home-brand img { position: absolute; width: 250px; height: auto; max-width: none; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.home-light .home-brand img { filter: brightness(0) saturate(100%) invert(15%) sepia(20%) saturate(1065%) hue-rotate(176deg) brightness(92%); }
+.preview-main aside img { width: 30px; height: 30px; object-fit: contain; }
+.home-toolbar-right, .home-actions { gap: 14px; }
+.home-status { font-size: 14px; color: var(--ui-muted); }
+.home-status i, .preview-main aside i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ui-success); margin-right: 6px; }
+.theme-toggle, .home-secondary, .preview-titlebar button { border: 1px solid var(--ui-control-border); background: var(--ui-surface); color: var(--ui-text); border-radius: 8px; cursor: pointer; padding: 8px 12px; }
+.theme-toggle:hover, .home-secondary:hover, .preview-titlebar button:hover { background: var(--ui-raised); border-color: var(--ui-accent); }
+.home-content { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 7vw, 110px); align-items: center; padding: 70px 0; }
+.home-kicker { color: var(--ui-accent); font-size: 12px; font-weight: 800; letter-spacing: .12em; }
+.home-kicker span { display: inline-block; width: 8px; height: 8px; background: var(--brand-grape); border-radius: 50%; margin-right: 8px; }
+.home-intro h1 { font-size: clamp(42px, 5vw, 72px); line-height: 1.05; margin: 14px 0; }
+.home-intro h1 em { color: var(--ui-accent); }
+.home-intro > p:not(.home-kicker) { color: var(--ui-muted); font-size: 18px; line-height: 1.6; max-width: 520px; }
+.home-primary { border: 0; border-radius: 8px; background: var(--brand-action); color: white; cursor: pointer; font-weight: 700; padding: 13px 18px; }
+.home-primary:hover { background: var(--brand-violet); }
+.home-primary span { margin-left: 18px; }
+.home-intro small { display: block; margin-top: 18px; color: var(--ui-muted); }
+.home-preview { overflow: hidden; border: 1px solid var(--ui-border); border-radius: 12px; background: var(--ui-surface); color: var(--ui-text); box-shadow: 0 24px 60px var(--ui-shadow); font: 13px ui-monospace, SFMono-Regular, Consolas, monospace; }
+.preview-titlebar, .preview-terminal { padding: 12px 16px; background: var(--ui-raised); display: flex; align-items: center; gap: 18px; }
+.preview-language, .preview-saved { margin-left: auto; color: var(--ui-muted); }.preview-saved { margin-left: 0; color: var(--ui-success); }.preview-titlebar button { padding: 5px 10px; }
+.preview-main { display: grid; grid-template-columns: 150px 1fr; min-height: 255px; }.preview-main aside { padding: 16px; border-right: 1px solid var(--ui-border); color: var(--ui-muted); }.preview-main aside p { font-size: 10px; letter-spacing: .08em; }.preview-main aside div { margin: 12px 0; font-size: 11px; }.preview-avatar { color: white; border-radius: 50%; padding: 3px 6px; margin-right: 5px; }.preview-avatar.violet { background: var(--brand-violet); }.preview-avatar.blue { background: var(--brand-blue); }.preview-avatar.green { background: #176346; }
+.preview-code { padding: 18px; line-height: 1.8; }.preview-code p { margin: 0; }.preview-code p > span { color: var(--ui-muted); display: inline-block; width: 24px; }.preview-code b { color: var(--ui-accent); }.preview-code strong { color: var(--ui-link); }.preview-code mark { color: var(--ui-warning); background: transparent; }.preview-cursor { background:var(--brand-violet); color:#fff; font-style:normal; margin-left:8px; padding:1px 4px; font-size:10px; }.preview-terminal { flex-wrap: wrap; }.preview-terminal code { flex-basis: 100%; color: var(--ui-success); }
+.home-footer { justify-content: space-between; color: var(--ui-muted); font-size: 12px; }
+.home-modal-backdrop { position: fixed; inset: 0; background: var(--ui-overlay); display: grid; place-items: center; padding: 20px; }.home-modal { position: relative; width: min(440px, 100%); border-radius: 12px; padding: 32px; background: var(--ui-surface); color: var(--ui-text); box-shadow: 0 20px 70px var(--ui-shadow); }.home-close { position:absolute; right:16px; top:12px; border:0; background:transparent; color: var(--ui-text); font-size:24px; cursor:pointer; }.home-modal h2 { margin: 8px 0; }.home-modal > p:not(.home-kicker) { color: var(--ui-muted); }.home-modal form { display:grid; gap:16px; margin-top:24px; }.home-modal label { display:grid; gap:6px; font-size:14px; font-weight:700; }.home-modal input { box-sizing:border-box; width:100%; border:1px solid var(--ui-control-border); border-radius:7px; padding:11px; font:inherit; background: var(--ui-input); color: var(--ui-text); }.home-modal input::placeholder { color: var(--ui-muted); opacity: 1; }.home-modal-submit { width:100%; }
+@media (max-width: 760px) { .home-page { padding: 18px 22px; }.home-content { grid-template-columns: 1fr; padding: 50px 0; }.home-preview { display:none; }.home-footer { gap:12px; align-items:flex-start; flex-direction:column; }.home-status { display:none; } }
+@media (max-width: 760px) { .home-brand { width: 126px; height: 42px; flex-basis: 126px; } .home-brand img { width: 220px; } }

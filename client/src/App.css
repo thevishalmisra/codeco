@@ -1,0 +1,94 @@
+.home-page, .editor-page {
+  --brand-violet: #7913ed;
+  --brand-blue: #0454f4;
+  --brand-grape: #943efa;
+  --brand-muslin: #f7eae0;
+  --brand-mist: #e6ebf0;
+  --brand-action: linear-gradient(115deg, var(--brand-violet), var(--brand-blue));
+  --ui-background: #151021;
+  --ui-surface: #211731;
+  --ui-raised: #2b1e40;
+  --ui-input: #181124;
+  --ui-border: #48365f;
+  --ui-control-border: #8165a8;
+  --ui-text: #f7f1ff;
+  --ui-muted: #c8b8db;
+  --ui-accent: #d1a7ff;
+  --ui-link: #9fbdff;
+  --ui-focus: #708cc6;
+  --ui-success: #7ce0ae;
+  --ui-warning: #f8cd87;
+  --ui-danger: #ffbbcd;
+  --ui-danger-surface: #3b1e35;
+  --ui-danger-border: #a66285;
+  --ui-danger-hover: #502642;
+  --ui-selection: #4d316f;
+  --ui-overlay: rgb(13 8 24 / 72%);
+  --ui-shadow: rgb(12 6 27 / 42%);
+  color-scheme: dark;
+  accent-color: var(--brand-violet);
+}
+
+.home-light, .light-editor {
+  --ui-background: #fbf8ff;
+  --ui-surface: #fffaff;
+  --ui-raised: #f1e7fb;
+  --ui-input: #fffaff;
+  --ui-border: #ddcdea;
+  --ui-control-border: #8e7ba6;
+  --ui-text: #27163d;
+  --ui-muted: #584667;
+  --ui-accent: #6719b7;
+  --ui-link: #1748aa;
+  --ui-focus: var(--ui-accent);
+  --ui-success: #176346;
+  --ui-warning: #895011;
+  --ui-danger: #9c244c;
+  --ui-danger-surface: #fff0f5;
+  --ui-danger-border: #b96b88;
+  --ui-danger-hover: #ffdfed;
+  --ui-selection: #e6d5fa;
+  --ui-overlay: rgb(38 21 62 / 52%);
+  --ui-shadow: rgb(57 29 104 / 18%);
+  color-scheme: light;
+}
+
+:is(.home-page, .editor-page) :is(button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--ui-focus);
+  outline-offset: 3px;
+}
+
+.codemirror {
+  min-height: "calc(100vh -20px)";
+  font-size: "20px";
+  line-height: "1.6";
+  padding-top: "20px";
+}
+.compile-window {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  max-height: 40%;
+  background-color: #f8f9fa;
+  box-shadow: 0px -4px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease-in-out;
+  z-index: 10;
+  overflow-y: auto;
+}
+
+.slide-up {
+  transform: translateY(0);
+}
+
+.slide-down {
+  transform: translateY(100%);
+}
+
+.output-box {
+  height: 150px;
+  background-color: #e9ecef;
+  padding: 10px;
+  overflow-y: auto;
+  border: 1px solid #ced4da;
+}

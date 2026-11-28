@@ -1,0 +1,61 @@
+.editor-page { min-height: 100vh; color: var(--ui-text); background: var(--ui-background); font-size: 14px; }
+.editor-workspace { display: flex; min-height: 100vh; }
+.room-sidebar { display: flex; flex: 0 0 220px; flex-direction: column; gap: 14px; padding: 16px; background: linear-gradient(160deg, var(--ui-raised), var(--ui-surface) 65%); border-right: 1px solid var(--ui-border); }
+.room-logo { position: relative; width: 150px; height: 48px; flex: 0 0 48px; overflow: hidden; }
+.room-logo img { position: absolute; width: 250px; height: auto; max-width: none; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.room-details { display: grid; gap: 3px; }.room-details span, .section-label { color: var(--ui-muted); font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }.room-details strong { overflow: hidden; color: var(--ui-text); font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
+.sidebar-share { display: flex; gap: 8px; }.sidebar-link, .toolbar-button, .icon-button, .terminal-clear { padding: 5px 8px; color: var(--ui-muted); background: var(--ui-surface); border: 1px solid var(--ui-control-border); border-radius: 4px; cursor: pointer; }.sidebar-link { flex: 1; font-size: 12px; }.sidebar-link:hover, .toolbar-button:hover, .icon-button:hover, .terminal-clear:hover { color: var(--ui-text); background: var(--ui-raised); border-color: var(--ui-accent); }
+.room-divider { height: 1px; background: var(--ui-border); }.member-list { display: flex; flex: 1; flex-direction: column; gap: 5px; min-height: 0; overflow-y: auto; }.room-member { display: flex; align-items: center; gap: 9px; min-width: 0; padding: 5px 0; }.member-avatar, .member-avatar img { display: block; flex: 0 0 auto; width: 40px !important; height: 40px !important; object-fit: cover; border: 2px solid var(--ui-border); }.member-name { overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }.leave-button { width: 100%; padding: 8px; color: var(--ui-danger); background: var(--ui-danger-surface); border: 1px solid var(--ui-danger-border); border-radius: 4px; cursor: pointer; }.leave-button:hover { background: var(--ui-danger-hover); }
+.editor-panel { display: flex; flex: 1; min-width: 0; flex-direction: column; }.editor-toolbar { display: flex; align-items: center; gap: 9px; min-height: 50px; padding: 8px 14px; background: var(--ui-surface); border-bottom: 1px solid var(--ui-border); }.file-title { display: flex; align-items: center; gap: 7px; min-width: 95px; font-weight: 600; }.file-dot { width: 8px; height: 8px; background: var(--brand-grape); border-radius: 50%; }.editor-page .language-select { flex: 0 0 145px; width: 145px !important; min-height: 32px; padding: 3px 9px; color: var(--ui-text); font-size: 13px; background: var(--ui-input); border-color: var(--ui-control-border); appearance: auto; }.save-status { color: var(--ui-muted); font-size: 12px; }.save-status.saved { color: var(--ui-success); }.save-status.reconnecting { color: var(--ui-warning); }.toolbar-spacer { flex: 1; }.run-button { padding: 6px 11px; color: white; font-weight: 600; background: var(--brand-action); border: 1px solid transparent; border-radius: 4px; cursor: pointer; }.run-button:hover { background: var(--brand-violet); }.run-button:disabled { opacity: .65; cursor: wait; }.settings-wrap { position: relative; }.settings-menu { position: absolute; top: 38px; right: 0; z-index: 5; display: grid; gap: 10px; width: 185px; padding: 12px; color: var(--ui-text); background: var(--ui-raised); border: 1px solid var(--ui-border); border-radius: 5px; box-shadow: 0 12px 25px var(--ui-shadow); }.settings-menu label { display: grid; gap: 4px; font-size: 12px; }.settings-menu select { color: inherit; background: var(--ui-input); border: 1px solid var(--ui-control-border); border-radius: 3px; }.settings-menu .toggle-setting { display: flex; align-items: center; gap: 7px; }
+.editor-canvas { flex: 1; min-height: 220px; }.editor-canvas .CodeMirror { height: 100% !important; font-family: "Cascadia Code", Consolas, monospace; }.remote-selection { border-radius: 1px; }
+.editor-page .editor-canvas .CodeMirror { background-color: var(--ui-background) !important; color: var(--ui-text) !important; }
+.editor-page .editor-canvas .CodeMirror-gutters { background-color: var(--ui-surface) !important; border-right: 1px solid var(--ui-border); }
+.editor-page .editor-canvas .CodeMirror-cursor { border-left-color: var(--ui-accent); }
+.editor-page .editor-canvas .CodeMirror-selected { background: var(--ui-selection); }
+.editor-page .editor-canvas :is(.CodeMirror-linenumber, .cm-comment) { color: var(--ui-muted); }
+.editor-page .editor-canvas :is(.cm-keyword, .cm-operator, .cm-tag, .cm-atom, .cm-number) { color: var(--ui-accent); }
+.editor-page .editor-canvas :is(.cm-def, .cm-type, .cm-builtin, .cm-property, .cm-attribute) { color: var(--ui-link); }
+.editor-page .editor-canvas :is(.cm-string, .cm-string-2) { color: var(--ui-success); }
+.terminal-panel { flex: 0 0 auto; min-height: 42px; background: var(--ui-surface); border-top: 1px solid var(--ui-border); }.terminal-panel.terminal-open { height: 210px; resize: vertical; overflow: auto; }.terminal-header { display: flex; align-items: center; min-height: 41px; padding: 0 12px; border-bottom: 1px solid var(--ui-border); }.terminal-tabs { display: flex; gap: 2px; }.terminal-tabs button { padding: 11px 9px 9px; color: var(--ui-muted); font-size: 12px; text-transform: capitalize; background: transparent; border: 0; border-bottom: 2px solid transparent; cursor: pointer; }.terminal-tabs button.active { color: var(--ui-link); border-bottom-color: var(--brand-blue); }.terminal-meta { margin-left: auto; margin-right: 10px; color: var(--ui-muted); font-size: 12px; }.terminal-clear { font-size: 12px; }.terminal-clear + .terminal-clear { margin-left: 7px; }.terminal-content { height: calc(100% - 42px); }.terminal-content pre { height: 100%; margin: 0; padding: 13px; overflow: auto; color: var(--ui-text); font: 13px/1.5 "Cascadia Code", Consolas, monospace; white-space: pre-wrap; }.terminal-content textarea { width: 100%; height: 100%; padding: 12px; color: var(--ui-text); font: 13px/1.5 "Cascadia Code", Consolas, monospace; resize: none; background: var(--ui-input); border: 0; outline: 0; }
+.collaborator { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.collaborator .room-member { flex: 1; }
+.collaborator-color { flex: 0 0 10px; width: 10px; height: 10px; border-radius: 50%; }
+.collaborator-you { color: var(--ui-muted); font-size: 11px; }
+.editor-split { display: flex; flex: 1; min-height: 0; }
+.editor-split .editor-canvas { flex: 1 1 58%; min-width: 0; }
+.editor-split .terminal-panel { flex: 1 1 42%; min-width: 240px; border-top: 0; border-left: 1px solid var(--ui-border); }
+.editor-split .terminal-panel.terminal-open { height: auto; resize: none; }
+.editor-split .terminal-content { min-height: 220px; }
+.remote-cursor { position: relative; display: inline-block; height: 1.1em; border-left: 2px solid; vertical-align: text-bottom; pointer-events: none; }
+.remote-cursor-label { position: absolute; z-index: 5; left: -2px; bottom: 100%; padding: 2px 5px; border-radius: 3px 3px 3px 0; color: white; font: 11px/1.2 system-ui, sans-serif; white-space: nowrap; }
+@media (max-width: 767px) { .editor-workspace { flex-direction: column; }.room-sidebar { flex-basis: auto; display: grid; grid-template-columns: auto 1fr auto; align-items: center; }.room-logo { margin: 0; }.sidebar-share { justify-self: end; }.room-sidebar .room-divider { display: none; }.member-list { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; }.member-list .room-member { flex: 0 1 auto; }.leave-button { width: auto; }.editor-toolbar { gap: 6px; padding: 7px 9px; flex-wrap: wrap; }.file-title { min-width: 0; }.save-status, .toolbar-button { display: none; }.editor-page .language-select { flex-basis: 125px; width: 125px !important; }.editor-split { flex-direction: column; }.editor-split .editor-canvas { flex: 1 0 300px; }.editor-split .terminal-panel { flex: 0 0 auto; min-width: 0; border-left: 0; border-top: 1px solid var(--ui-border); }.editor-split .terminal-panel.terminal-open { height: 180px; }.editor-split .terminal-content { min-height: 0; } }
+@media (max-width: 767px) { .editor-toolbar .toolbar-button { display: inline-block; } }
+
+/* Neutral work surfaces keep the code area calm in either theme. */
+.editor-page { --ui-background: #171b24; --ui-surface: #202632; --ui-raised: #2a3240; --ui-input: #171b24; --ui-border: #3b4658; --ui-control-border: #718099; --ui-text: #eef2f8; --ui-muted: #b8c4d6; --ui-selection: #344963; }
+.editor-page.light-editor { --ui-background: #fff; --ui-surface: #f3f5f8; --ui-raised: #e8edf4; --ui-input: #fff; --ui-border: #d1d9e3; --ui-control-border: #7b8da3; --ui-text: #1d2939; --ui-muted: #47576c; --ui-selection: #d7e7fc; }
+.editor-workspace { height: 100vh; min-height: 0; }
+.editor-panel { min-height: 0; }
+.editor-split { min-height: 0; overflow: hidden; }
+.editor-split .editor-canvas { min-height: 0; overflow: hidden; }
+.editor-canvas .CodeMirror { width: 100%; }
+.editor-canvas .CodeMirror-lines { padding-top: 24px; padding-bottom: 16px; }
+.editor-split .terminal-panel.terminal-open { flex: 0 0 var(--panel-width, 40%); min-width: 0; overflow: auto; }
+.editor-split .terminal-panel.terminal-collapsed { flex: 0 0 180px; min-width: 0; }
+.terminal-header { flex-wrap: wrap; gap: 4px; }
+.terminal-meta { margin-left: auto; }
+.panel-resize { display: flex; gap: 8px; align-items: center; padding: 6px 12px; color: var(--ui-muted); font-size: 11px; }
+.panel-resize input { width: 110px; }
+.terminal-content { height: calc(100% - 78px); }
+.language-symbol { display: inline-grid; place-items: center; min-width: 28px; height: 24px; padding: 0 3px; border-radius: 4px; background: var(--ui-raised); color: var(--ui-link); font-size: 10px; font-weight: 800; }
+.light-editor .room-logo img { filter: brightness(0) saturate(100%) invert(15%) sepia(20%) saturate(1065%) hue-rotate(176deg) brightness(92%); }
+.contact-backdrop { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 16px; background: var(--ui-overlay); }
+.contact-dialog { position: relative; width: min(100%, 460px); max-height: 90vh; overflow: auto; padding: 28px; border: 1px solid var(--ui-border); border-radius: 12px; color: var(--ui-text); background: var(--ui-surface); box-shadow: 0 20px 60px var(--ui-shadow); }
+.contact-dialog h2 { font-size: 22px; }
+.contact-dialog p { color: var(--ui-muted); }
+.contact-dialog form { display: grid; gap: 12px; }
+.contact-dialog label { display: grid; gap: 5px; font-weight: 600; }
+.contact-dialog input, .contact-dialog textarea { width: 100%; padding: 9px; color: var(--ui-text); background: var(--ui-input); border: 1px solid var(--ui-control-border); border-radius: 5px; }
+.contact-close { position: absolute; top: 12px; right: 16px; border: 0; color: var(--ui-text); background: transparent; font-size: 24px; }
+@media (max-width: 767px) { .editor-workspace { height: auto; min-height: 100vh; } .editor-split { overflow: visible; } .editor-split .editor-canvas { min-height: 320px; } .editor-split .terminal-panel.terminal-open { flex: 0 0 auto; min-height: 200px; height: auto; } .editor-split .terminal-panel.terminal-collapsed { flex: 0 0 auto; } .terminal-content { height: 220px; } }
+@media (max-width: 767px) { .room-logo { width: 126px; height: 42px; } .room-logo img { width: 220px; } }

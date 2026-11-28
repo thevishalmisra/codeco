@@ -1,0 +1,18 @@
+export const LANGUAGES = {
+  python3: { name: "Python", symbol: "Py", ext: "py", starter: 'print("Hello, world!")\n' },
+  java: { name: "Java", symbol: "J", ext: "java", starter: 'class Main {\n    public static void main(String[] args) {\n        System.out.println("Hello, world!");\n    }\n}\n' },
+  cpp: { name: "C++", symbol: "C++", ext: "cpp", starter: '#include <iostream>\n\nint main() {\n    std::cout << "Hello, world!";\n    return 0;\n}\n' },
+  nodejs: { name: "JavaScript", symbol: "JS", ext: "js", starter: 'console.log("Hello, world!");\n' },
+  c: { name: "C", symbol: "C", ext: "c", starter: '#include <stdio.h>\n\nint main(void) {\n    printf("Hello, world!\\n");\n    return 0;\n}\n' },
+  ruby: { name: "Ruby", symbol: "Rb", ext: "rb", starter: 'puts "Hello, world!"\n' },
+  go: { name: "Go", symbol: "Go", ext: "go", starter: 'package main\n\nimport "fmt"\n\nfunc main() {\n    fmt.Println("Hello, world!")\n}\n' },
+  scala: { name: "Scala", symbol: "Sc", ext: "scala", starter: 'object Main extends App {\n    println("Hello, world!")\n}\n' },
+  bash: { name: "Bash", symbol: ">_", ext: "sh", starter: '#!/bin/bash\necho "Hello, world!"\n' },
+  sql: { name: "SQL", symbol: "DB", ext: "sql", starter: "SELECT 'Hello, world!';\n" },
+  pascal: { name: "Pascal", symbol: "Pa", ext: "pas", starter: "program Hello;\nbegin\n  writeln('Hello, world!');\nend.\n" },
+  csharp: { name: "C#", symbol: "C#", ext: "cs", starter: 'using System;\n\nclass Program {\n    static void Main() {\n        Console.WriteLine("Hello, world!");\n    }\n}\n' },
+  php: { name: "PHP", symbol: "PHP", ext: "php", starter: '<?php\necho "Hello, world!\\n";\n' },
+  swift: { name: "Swift", symbol: "Sw", ext: "swift", starter: 'print("Hello, world!")\n' },
+  rust: { name: "Rust", symbol: "Rs", ext: "rs", starter: 'fn main() {\n    println!("Hello, world!");\n}\n' },
+  r: { name: "R", symbol: "R", ext: "r", starter: 'print("Hello, world!")\n' },
+};
