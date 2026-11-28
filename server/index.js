@@ -40,28 +40,32 @@ const io = new Server(server, {
   },
 });
 
-const userSocketMap = {};
 const roomCodeMap = new Map();
-const getAllConnectedClients = (roomId) => {
-  return Array.from(io.sockets.adapter.rooms.get(roomId) || []).map(
-    (socketId) => {
-      return {
-        socketId,
-        username: userSocketMap[socketId],
-      };
-    }
-  );
-};
+
+const roomChannel = (roomId) => `room:${roomId}`;
+const isRoomId = (roomId) => typeof roomId === "string" && roomId.trim().length > 0;
+const getAllConnectedClients = (channel) =>
+  Array.from(io.sockets.adapter.rooms.get(channel) || [], (socketId) => ({
+    socketId,
+    username: io.sockets.sockets.get(socketId)?.data.username,
+  }));
+
+const isCursorPosition = (position) =>
+  Number.isInteger(position?.line) && position.line >= 0 &&
+  Number.isInteger(position.ch) && position.ch >= 0;
 
 io.on("connection", (socket) => {
-  // console.log('Socket connected', socket.id);
-  socket.on(ACTIONS.JOIN, ({ roomId, username, initialCode }) => {
-    if (!roomId || !username) {
+  socket.on(ACTIONS.JOIN, (payload) => {
+    const { roomId, username, initialCode } = payload ?? {};
+    const displayName = typeof username === "string" ? username.trim() : "";
+    if (!isRoomId(roomId) || !displayName) {
+      socket.emit(ACTIONS.JOIN_ERROR, { error: "Enter a room ID and username." });
       return;
     }
-    const normalizedUsername = username.trim().toLowerCase();
-    const duplicateUser = getAllConnectedClients(roomId).some(
-      (client) => client.username?.trim().toLowerCase() === normalizedUsername
+    const channel = roomChannel(roomId);
+    const normalizedUsername = displayName.toLowerCase();
+    const duplicateUser = getAllConnectedClients(channel).some(
+      (client) => client.socketId !== socket.id && client.username?.toLowerCase() === normalizedUsername
     );
     if (duplicateUser) {
       socket.emit(ACTIONS.JOIN_ERROR, {
@@ -69,17 +73,17 @@ io.on("connection", (socket) => {
       });
       return;
     }
-    userSocketMap[socket.id] = username;
-    socket.join(roomId);
+    socket.data.username = displayName;
+    socket.join(channel);
     if (!roomCodeMap.has(roomId) && typeof initialCode === "string") {
       roomCodeMap.set(roomId, initialCode);
     }
-    const clients = getAllConnectedClients(roomId);
+    const clients = getAllConnectedClients(channel);
     // notify that new user join
     clients.forEach(({ socketId }) => {
       io.to(socketId).emit(ACTIONS.JOINED, {
         clients,
-        username,
+        username: displayName,
         socketId: socket.id,
       });
     });
@@ -91,52 +95,55 @@ io.on("connection", (socket) => {
   });
 
   // sync the code
-  socket.on(ACTIONS.CODE_CHANGE, ({ roomId, code }) => {
-    if (typeof code !== "string" || !socket.rooms.has(roomId)) {
+  socket.on(ACTIONS.CODE_CHANGE, (payload) => {
+    const { roomId, code } = payload ?? {};
+    if (!isRoomId(roomId) || typeof code !== "string" || !socket.rooms.has(roomChannel(roomId))) {
       return;
     }
     roomCodeMap.set(roomId, code);
-    socket.in(roomId).emit(ACTIONS.CODE_CHANGE, { code });
+    socket.to(roomChannel(roomId)).emit(ACTIONS.CODE_CHANGE, { code });
   });
 
-  socket.on(ACTIONS.CURSOR_CHANGE, ({ roomId, cursor }) => {
-    if (!socket.rooms.has(roomId) || !cursor) {
+  socket.on(ACTIONS.CURSOR_CHANGE, (payload) => {
+    const { roomId, cursor } = payload ?? {};
+    if (!isRoomId(roomId) || !socket.rooms.has(roomChannel(roomId)) ||
+        !isCursorPosition(cursor?.from) || !isCursorPosition(cursor?.to) ||
+        typeof cursor.color !== "string" || !/^#[a-f0-9]{6}$/i.test(cursor.color)) {
       return;
     }
-    socket.in(roomId).emit(ACTIONS.CURSOR_CHANGE, {
+    socket.to(roomChannel(roomId)).emit(ACTIONS.CURSOR_CHANGE, {
       socketId: socket.id,
-      cursor,
+      cursor: { from: cursor.from, to: cursor.to, color: cursor.color },
     });
   });
-  // when new user join the room all the code which are there are also shows on that persons editor
-  socket.on(ACTIONS.SYNC_CODE, ({ socketId, code }) => {
-    if (typeof code === "string") {
-      io.to(socketId).emit(ACTIONS.CODE_CHANGE, { code });
+  socket.on(ACTIONS.SYNC_CODE, (payload) => {
+    const { socketId, code } = payload ?? {};
+    const peer = io.sockets.sockets.get(socketId);
+    if (typeof code === "string" && peer && peer !== socket &&
+        [...socket.rooms].some((channel) => channel !== socket.id && peer.rooms.has(channel))) {
+      peer.emit(ACTIONS.CODE_CHANGE, { code });
     }
   });
 
-  // leave room
   socket.on("disconnecting", () => {
-    const rooms = [...socket.rooms];
-    // leave all the room
-    rooms.forEach((roomId) => {
-      socket.in(roomId).emit(ACTIONS.DISCONNECTED, {
+    for (const channel of socket.rooms) {
+      if (channel === socket.id) continue;
+      socket.to(channel).emit(ACTIONS.DISCONNECTED, {
         socketId: socket.id,
-        username: userSocketMap[socket.id],
+        username: socket.data.username,
       });
-    });
-
-    delete userSocketMap[socket.id];
-    socket.leave();
+    }
   });
 });
 
 app.post("/compile", async (req, res) => {
-  const { code, language, stdin = "" } = req.body;
-  const languageSettings = languageConfig[language];
+  const { code, language, stdin = "" } = req.body ?? {};
 
-  if (!languageSettings) {
+  if (typeof language !== "string" || !Object.hasOwn(languageConfig, language)) {
     return res.status(400).json({ error: "Unsupported language selected" });
+  }
+  if (typeof code !== "string" || typeof stdin !== "string") {
+    return res.status(400).json({ error: "Code and standard input must be strings" });
   }
 
   if (!process.env.JDOODLE_CLIENT_ID || !process.env.JDOODLE_CLIENT_SECRET) {
@@ -149,8 +156,8 @@ app.post("/compile", async (req, res) => {
   try {
     const response = await axios.post("https://api.jdoodle.com/v1/execute", {
       script: code,
-      language: language,
-      versionIndex: languageSettings.versionIndex,
+      language,
+      versionIndex: languageConfig[language].versionIndex,
       stdin,
       clientId: process.env.JDOODLE_CLIENT_ID,
       clientSecret: process.env.JDOODLE_CLIENT_SECRET,
@@ -158,10 +165,23 @@ app.post("/compile", async (req, res) => {
 
     res.json(response.data);
   } catch (error) {
-    console.error("JDoodle compilation failed:", error.response?.data || error.message);
+    console.error("JDoodle compilation failed:", error.response?.status ?? error.code ?? "Request failed");
     res.status(502).json({ error: "The code-compilation service rejected the request" });
   }
 });
 
-const PORT = process.env.PORT || 5000;
-server.listen(PORT, () => console.log(`Server is runnint on port ${PORT}`));
+const port = Number(process.env.PORT?.trim() || "5000");
+if (!Number.isInteger(port) || port < 0 || port > 65535) {
+  console.error("PORT must be an integer between 0 and 65535.");
+  process.exitCode = 1;
+} else {
+  server.once("error", (error) => {
+    if (error.code === "EADDRINUSE") {
+      console.error(`Port ${port} is already in use. Stop the other server before running npm start again.`);
+    } else {
+      console.error(`Could not start the server: ${error.message}`);
+    }
+    process.exitCode = 1;
+  });
+  server.listen(port, () => console.log(`Server is running on port ${server.address().port}`));
+}
