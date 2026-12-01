@@ -7,6 +7,10 @@
 # 🔐 SECRETS & ENVIRONMENT VARIABLES
 # ───────────────────────────────────────────
 .env
+server/.env
+server/.env.*
+client/.env
+client/.env.*
 .env.local
 .env.development
 .env.development.local
